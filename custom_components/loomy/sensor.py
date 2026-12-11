@@ -20,7 +20,7 @@ from homeassistant.const import (
     UnitOfPower,
     UnitOfVolume,
 )
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -275,6 +275,9 @@ async def async_setup_entry(
     async_add_entities(sensor for sensor in sensors if sensor.native_value is not None)
 
 
+_UNSET: Any = object()
+
+
 class LoomySensor(CoordinatorEntity[LoomyCoordinator], SensorEntity):
     """A Loomy sensor."""
 
@@ -297,6 +300,26 @@ class LoomySensor(CoordinatorEntity[LoomyCoordinator], SensorEntity):
             manufacturer="Loomy",
             model="Dongle",
         )
+        self._prev_native_value = _UNSET
+        self._prev_available = _UNSET
+        self._prev_extra_attrs = _UNSET
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        """Skip writing state when neither the value nor attributes changed."""
+        value = self.native_value
+        available = self.available
+        attrs = self.extra_state_attributes
+        if (
+            value == self._prev_native_value
+            and available == self._prev_available
+            and attrs == self._prev_extra_attrs
+        ):
+            return
+        self._prev_native_value = value
+        self._prev_available = available
+        self._prev_extra_attrs = attrs
+        super()._handle_coordinator_update()
 
     @property
     def available(self) -> bool:
