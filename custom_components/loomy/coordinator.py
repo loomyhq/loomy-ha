@@ -36,7 +36,7 @@ async def async_fetch(hass: HomeAssistant, host: str) -> P1Telegram:
 
 
 class LoomyCoordinator(DataUpdateCoordinator[P1Telegram]):
-    """Poll the meter every second."""
+    """Poll the meter every five seconds."""
 
     config_entry: LoomyConfigEntry
 
@@ -47,7 +47,7 @@ class LoomyCoordinator(DataUpdateCoordinator[P1Telegram]):
             _LOGGER,
             config_entry=entry,
             name=DOMAIN,
-            update_interval=timedelta(seconds=1),
+            update_interval=timedelta(seconds=5),
         )
 
     async def _async_update_data(self) -> P1Telegram:
