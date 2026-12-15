@@ -1,7 +1,5 @@
 """Test the Loomy sensors."""
 
-from datetime import timedelta
-
 from freezegun.api import FrozenDateTimeFactory
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
@@ -15,6 +13,7 @@ from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
+from custom_components.loomy.coordinator import UPDATE_INTERVAL
 from custom_components.loomy.sensor import SENSORS
 
 from . import URL, load_telegram, setup_integration
@@ -90,7 +89,7 @@ async def test_register_disappears(
 
     mock_meter.clear_requests()
     mock_meter.get(URL, text=load_telegram("telegram_minimal"))
-    freezer.tick(timedelta(seconds=1))
+    freezer.tick(UPDATE_INTERVAL)
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
 
@@ -109,7 +108,7 @@ async def test_meter_unreachable(
 
     mock_meter.clear_requests()
     mock_meter.get(URL, status=500)
-    freezer.tick(timedelta(seconds=1))
+    freezer.tick(UPDATE_INTERVAL)
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
 

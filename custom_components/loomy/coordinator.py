@@ -16,6 +16,8 @@ from .p1 import P1ParseError, P1Telegram, parse_telegram
 
 _LOGGER = logging.getLogger(__name__)
 
+UPDATE_INTERVAL = timedelta(seconds=5)
+
 type LoomyConfigEntry = ConfigEntry[LoomyCoordinator]
 
 # Everything that can go wrong while fetching a telegram from the meter.
@@ -47,7 +49,7 @@ class LoomyCoordinator(DataUpdateCoordinator[P1Telegram]):
             _LOGGER,
             config_entry=entry,
             name=DOMAIN,
-            update_interval=timedelta(seconds=5),
+            update_interval=UPDATE_INTERVAL,
         )
 
     async def _async_update_data(self) -> P1Telegram:
