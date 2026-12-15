@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-15
+
+### Changed
+
+- Reduced polling interval from 1 second to 5 seconds, significantly reducing
+  recorder database growth and network traffic.
+
 ## [1.0.1] - 2026-12-11
 
 First public release.
@@ -33,5 +40,6 @@ First public release.
 
 Initial pre-release.
 
+[1.1.0]: https://github.com/loomyhq/loomy-ha/compare/1.0.1...1.1.0
 [1.0.1]: https://github.com/loomyhq/loomy-ha/compare/0.1.4...1.0.1
 [0.1.4]: https://github.com/loomyhq/loomy-ha/releases/tag/0.1.4
